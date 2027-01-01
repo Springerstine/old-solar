@@ -1,0 +1,5 @@
+---
+alwaysApply: true
+---
+
+Before any UI, UX, visual, or user-facing text work (screens, CLI output, errors, logs, docs, MCP output), load ux-laws, ui-deslop, unslop, and old-solar-ui-ux.

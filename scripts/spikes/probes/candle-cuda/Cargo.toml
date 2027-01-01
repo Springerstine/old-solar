@@ -1,0 +1,15 @@
+# Week-0 D51 probe. Empty workspace table detaches this package from the parent workspace.
+# The CPU tests do not build it. It downloads crate sources only when you build it.
+# Cargo.lock comes from `cargo generate-lockfile`. That command does not need nvcc.
+# It pins candle-core 0.11.1 from crates.io. A build still needs nvcc.
+[workspace]
+
+[package]
+name = "candle-cuda-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Open one CUDA device with candle-core 0.11.1. Not a training loop."
+
+[dependencies]
+candle-core = { version = "0.11.1", features = ["cuda"] }

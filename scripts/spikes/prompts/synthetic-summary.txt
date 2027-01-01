@@ -1,0 +1,4 @@
+SYNTHETIC-NOTE-0001
+A blue pump moves water from tank A to tank B.
+The flow is steady.
+The spare pump stays off.
