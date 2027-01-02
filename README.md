@@ -1,6 +1,6 @@
 # old-solar
 
-Can an AI learn a compressed, encrypted language that uses far fewer tokens, yet recovers a topic's full context from its hash alone?
+Can an AI learn a compressed language that uses far fewer tokens, yet recovers a topic's full context from its hash alone?
 
 This repository studies that question. It does not yet show that the answer is yes.
 
@@ -10,11 +10,11 @@ A model pays for every token in a prompt. A long topic uses more of the context 
 
 ## Hypothesis
 
-A model can learn a compressed, encrypted encoding of a topic. The prompt then carries a hash, or a compressed hash, in place of the original text. From that hash alone, the model recovers the full context of the topic.
+A model can learn a compressed encoding of a topic. The prompt then carries a hash, or a compressed hash, in place of the original text. From that hash alone, the model recovers the full context of the topic.
 
 ## What exists today
 
-This repository holds a skeleton. It does not train a model. It does not store encrypted items. It does not recover context from a hash.
+This repository holds a skeleton. It does not train a model. It does not store compressed items. It does not recover context from a hash.
 
 The skeleton has one Rust program, `pkm-harness`. The library builds synthetic text samples. It computes an effective token ratio from counts you pass in. The ratio is original tokens divided by the sum of code tokens, handle tokens, delimiter tokens, and exact text expanded. The decimal form is truncated to 6 places. The program does not load a model.
 

@@ -9,7 +9,7 @@ Tiers:
 
 | Tier | Form | Determinism | Ratio |
 | --- | --- | --- | --- |
-| 0. Exact text | zstd per blob, then AEAD. Optional dictionary from non-PII text only. Each version is stored whole. | Bit-exact everywhere. The hash covers plaintext. | About 3-5x (estimate from xz/gzip enwik9 figures in the decision note). |
+| 0. Exact text | zstd per blob. Optional dictionary from non-PII text only. Each version is stored whole. | Bit-exact everywhere. The hash covers the stored bytes. | About 3-5x (estimate from xz/gzip enwik9 figures in the decision note). |
 | 1. Facts | Canonical facts (subject, relation, object) in TLV. They have their own hashes. The pinned node extracts them. | Bytes are bit-exact everywhere once written. | High for facts. Lossy for nuance. |
 | 2. Integer codes | Soft rows become codebook indices (FSQ or residual VQ, picked in P0). Each code has a fidelity score and a decoded-output hash. The codebook is pinned by hash. | Stored codes are bit-exact everywhere. Encoding runs on the pinned node. | 64x target (D22, D33). |
 | 3. KV codes and states | Per-layer KV codes (D9) and prefix states (D18) stay float. | Node-pinned. Re-encode on a node, model, or adapter change. | Not counted in the token ratio. |

@@ -8,7 +8,7 @@ Week 0 builds the CPU test path only.
 flowchart TD
   clients[Clients on Linux, Windows, and macOS]
   gate[Write gate]
-  stage[Encrypted staging]
+  stage[Compressed staging]
   log[Append-only log]
   pin[Pinned node on the 4080 PC]
   ci[CPU tests on a local machine]
