@@ -6,7 +6,7 @@ You cannot make every floating-point step the same on two machines. You can make
 
 Use four tiers:
 
-1. Exact text. Compress each blob with zstd. Then encrypt it. A shared dictionary may use non-PII text only. Store each version whole. Do not store a delta.
+1. Exact text. Compress each blob with zstd. A shared dictionary may use non-PII text only. Store each version whole. Do not store a delta.
 2. Facts. Store a short subject, relation, and object. The bytes stay fixed after you write them.
 3. Integer codes. Turn a soft row into codebook numbers. Store a fidelity score and a hash of the decoded output. These numbers can move between machines.
 4. KV codes. Leave them as floats. They stay on the pinned node. Build them again if the node, the model, or the adapter changes.
